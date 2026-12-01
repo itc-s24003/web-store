@@ -1,43 +1,132 @@
-import Image from "next/image"
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Button } from "../button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Carousel_Props = {
-    imgSrcs: string[],
+    children?: React.ReactNode[] | React.ReactNode,
+    className?: string,
+    autoPlayInterval?: number,
+    showIndicators?: boolean,
+    showNavigation?: boolean,
+    defaultIndex?: number,
+    navigationClassName?: string,
+    navigationClassNameL?: string,
+    navigationClassNameR?: string,
+    swipeThreshold?: number,
+
+    nextToastElement?: React.ReactNode,
+    prevToastElement?: React.ReactNode
 }
 
-export function Carousel({ imgSrcs }: Carousel_Props) {
-    const loopTime = 2500;
-    
-    const [now, setNow] = useState(0);
+export function Carousel({children, className, autoPlayInterval, showIndicators = false, showNavigation = false, defaultIndex = 0, navigationClassName, navigationClassNameL, navigationClassNameR, swipeThreshold = 50, nextToastElement, prevToastElement}: Carousel_Props) {
+    const [i, setI] = useState(defaultIndex);
+    const elements = Array.isArray(children) ? children : [children];
+
     useEffect(() => {
+        if (autoPlayInterval === undefined) return;
+        
         const interval = setInterval(() => {
-            setNow(Date.now());
-        }, 1);
+            setI(c => c + 1);
+        }, autoPlayInterval);
         return () => clearInterval(interval);
-    }, [])
+    }, [elements.length, i, autoPlayInterval]);
 
 
 
-    const opacity = 1 - ((now % loopTime) / loopTime);
+
+
+    const [tapStartX, setTapStartX] = useState<number | null>(null);
+    const [tapCurrentX, setTapCurrentX] = useState<number | null>(null);
+    const swiping = tapStartX !== null && tapCurrentX !== null;
+    const swipeDelta = swiping ? tapCurrentX - tapStartX : 0;
+    const swipeNext = swipeDelta < -swipeThreshold;
+    const swipePrev = swipeDelta > swipeThreshold;
+    const swipe = swipeNext || swipePrev;
     
-    const showIndex = Math.floor(now / loopTime) % imgSrcs.length;
-    const nextIndex = (showIndex + 1) % imgSrcs.length;
 
-    const ImgSrcs = imgSrcs[showIndex];
-    const nextImgSrcs = imgSrcs[nextIndex];
+
+
+    const currentIndex = Math.abs(i % elements.length);
+    if (currentIndex !== i) setI(currentIndex);
+    
+    const navClass = `${navigationClassName} h-full w-1/5 max-w-20 flex items-center justify-center hover:bg-black/50`
+    
     return (
-        <div id="default-carousel" className="relative w-full" data-carousel="slide">
-            <div className="relative overflow-hidden rounded-lg">
+        <div
+            className={[
+                "relative flex",
+                className
+            ].join(" ")}
+        >
+            <Button
+                hidden={!showNavigation}
+                className={`${navigationClassNameL} ${navClass}`}
+                onClick={() => setI(c => c - 1)}
+            >
+                <ChevronLeft />
+            </Button>
+            <div className="flex-1 relative"
+                onTouchStart={(e) => {
+                    setTapStartX(e.touches[0].clientX);
+                }}
+                onTouchMove={(e) => {
+                    setTapCurrentX(e.touches[0].clientX);
+                }}
+                onTouchEnd={() => {
+                    if (swipePrev) {
+                        setI(c => c - 1);
+                    } else if (swipeNext) {
+                        setI(c => c + 1);
+                    }
+                    setTapStartX(null);
+                    setTapCurrentX(null);
+                }}
+            >
                 {
-                    ImgSrcs &&
-                    <Image src={ImgSrcs} alt={`Slide`} width={300} height={300} className="w-full aspect-square rounded-3xl object-cover" style={{opacity: `${opacity * 100}%`}}/>
-                }
-                {
-                    nextImgSrcs &&
-                    <Image src={nextImgSrcs} alt={`Slide`} width={300} height={300} className="absolute top-0 left-0 w-full aspect-square rounded-3xl object-cover" style={{opacity: `${(1 - opacity) * 100}%`}}/>
+                    elements.map((child, index) => (
+                        <div key={index}
+                            className={[
+                                "transition-opacity duration-800 ease-in-out absolute w-full h-full",
+                                index === i ? swipe ? "opacity-75" : "opacity-100" : "opacity-0 pointer-events-none"
+                            ].join(" ")}
+                        >
+                            {child}
+                        </div>
+                    ))
                 }
             </div>
+            <div className="absolute bottom-0 w-full">
+                <span className="flex justify-center w-full">
+                    {
+                        swipePrev ? prevToastElement ?? <span className="bg-white p-1 px-3 rounded-full">back</span> :
+                        swipeNext ? nextToastElement ?? <span className="bg-white p-1 px-3 rounded-full">next</span> :
+                        null
+                    }
+                </span>
+                {
+                    showIndicators && (
+                        <div className="flex justify-center gap-2 py-2">
+                            {
+                                elements.map((_, index) => (
+                                    <span key={index}
+                                        className={[
+                                            "size-4 rounded-full transition-colors duration-300 ease-in-out border border-black/20",
+                                            index === i ? "bg-white" : "bg-white/50"
+                                        ].join(" ")}
+                                    />
+                                ))
+                            }
+                        </div>
+                    )
+                }
+            </div>
+            <Button
+                hidden={!showNavigation}
+                className={`${navigationClassNameR} ${navClass}`}
+                onClick={() => setI(c => c + 1)}
+            >
+                <ChevronRight />
+            </Button>
         </div>
     )
-
 }

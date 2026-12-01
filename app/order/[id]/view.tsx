@@ -5,20 +5,18 @@ import { AppDB_Types } from "@/libs/db";
 import { AppView } from "@/libs/element/layout";
 import { Content } from "@/libs/element/layout/content";
 import { ContentWrapper } from "@/libs/element/layout/contentWrapper";
-import { Header } from "@/libs/element/layout/header";
 import { Navigation } from "@/libs/element/layout/navigation";
+import { View_Header } from "@/libs/element/view/header";
 import { CheckCircle2, Clock3, PackageCheck, ReceiptText, XCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 
 type PageView_Props = {
-    store: AppDB_Types["store"]["model"],
-    languages: AppDB_Types["language"]["model"][],
     order: AppDB_Types["order"]["model"]
-}
+} & AppDB_Types["_custom"]["base"]["model"]
 
-export function PageView({ store, languages, order }: PageView_Props) {
+export function PageView({ order, ...base }: PageView_Props) {
     const total = order.cartItems.reduce((sum, item) => sum + item.product.price * item.count, 0);
     const status = order.isCanceled
         ? { label: "キャンセル済み", icon: <XCircle size={16} aria-hidden="true" />, className: "bg-(--error)/12 text-(--error)" }
@@ -30,7 +28,7 @@ export function PageView({ store, languages, order }: PageView_Props) {
 
     return (
         <AppView>
-            <Header languages={languages} userLanguageId={null} title={store.name} />
+            <View_Header {...base} />
             <ContentWrapper>
                 <Content>
                     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 py-5">

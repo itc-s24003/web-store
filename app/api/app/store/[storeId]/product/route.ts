@@ -42,7 +42,8 @@ export const {
         const { storeId } = await params;
         const permission = await AppAPI.permission.checkStaff(email, storeId)
         if (!permission) return AppAPI.response.genError.Unauthorized();
-        if (!permission.isOwner) return AppAPI.response.genError.Forbidden();
+        const allow = permission.isStaff || permission.isAdmin;
+        if (!allow) return AppAPI.response.genError.Forbidden();
 
         const body =  POST_BODY.safeParse(await req.json());
 

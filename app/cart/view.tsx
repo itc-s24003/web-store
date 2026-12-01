@@ -17,6 +17,7 @@ import { useAPI_UserDetailMin } from "@/libs/element/state/appAPI/userAPI_UserDe
 import { Popup } from "@/libs/element/popup";
 import { genPromiseProps } from "@/libs/element/view/type.gen";
 import { View_Header } from "@/libs/element/view/header";
+import { useRouter } from "next/navigation";
 
 type PageView_Props = {
     user?: Promise<AppDB_Types["user"]["detailMin"] | null>,
@@ -24,7 +25,7 @@ type PageView_Props = {
 } & AppDB_Types["_custom"]["base"]["model"]
 
 export function PageView({ items, user, ...base }: PageView_Props) {
-    const data = use(items);
+    const router = useRouter();
     // const webpush = useWebPush(() => {
     //     window.location.reload();
     // })
@@ -37,8 +38,10 @@ export function PageView({ items, user, ...base }: PageView_Props) {
             <View_Header {...base} user={user}/>
             <ContentWrapper>
                 <Content>
-                    <Suspense fallback={<View storeItems={data} />}>
-                        <PromiseView storeItems={items} />
+                    <Suspense fallback={<View />}>
+                        <PromiseView storeItems={items} onOrder={(id) => {
+                            router.push(`/order/${id}`);
+                        }}/>
                     </Suspense>
                 </Content>
                 <Navigation />
@@ -49,10 +52,11 @@ export function PageView({ items, user, ...base }: PageView_Props) {
 
 
 type View_Props = {
-    storeItems?: AppDB_Types["cartItem"]["storeGroup"][]
+    storeItems?: AppDB_Types["cartItem"]["storeGroup"][],
+    onOrder?: (orderId: string) => void
 }
 
-function View({ storeItems }: View_Props) {
+function View({ storeItems, onOrder }: View_Props) {
     const isLoading = storeItems === undefined;
     
     return (
@@ -73,6 +77,9 @@ function View({ storeItems }: View_Props) {
                         <StoreCart_View
                             key={storeCart.id}
                             storeCart={storeCart}
+                            onOrder={() => {
+                                onOrder?.(storeCart.id);
+                            }}
                         />
                     ))
                 }
@@ -83,10 +90,12 @@ function View({ storeItems }: View_Props) {
 
 
 
-function PromiseView({ storeItems }: genPromiseProps<View_Props, "storeItems">) {
+function PromiseView({ storeItems, onOrder }: genPromiseProps<View_Props, "storeItems">) {
     const data = use(storeItems);
     
-    return <View storeItems={data} />;
+    return <View storeItems={data} onOrder={(orderId) => {
+        onOrder?.(orderId);
+    }}/>;
 }
 
 
@@ -98,27 +107,21 @@ function PromiseView({ storeItems }: genPromiseProps<View_Props, "storeItems">) 
 type StoreCart_View_Props = {
     storeCart?: AppDB_Types["cartItem"]["storeGroup"],
     user?: AppDB_Types["user"]["detailMin"]
+    onOrder?: () => void
 }
 
-function StoreCart_View({ storeCart, user }: StoreCart_View_Props) {
+function StoreCart_View({ storeCart, user, onOrder }: StoreCart_View_Props) {
     const isLoading = storeCart === undefined;
     
     const order = useAPI(async () => {
         if (!storeCart) return;
         const res = await API_Client.order.add(storeCart.id, storeCart.cartItems.filter(item => item.count <= item.product.stock).map((item) => item.id));
         if (res?.body.success) {
-            // get.request();
+            onOrder?.();
         }
     })
     
     const total = storeCart?.cartItems.reduce((acc, item) => acc + (item.product.price * item.count), 0) ?? 0;
-
-    const webpush = useWebPush(() => {
-        window.location.reload();
-    })
-
-    const reqireRequestWebPush = !(user?.subscribe_hash && webpush.hash && webpush.hash === user.subscribe_hash) && !webpush.waiting;
-    const [showWebPushPopup, setShowWebPushPopup] = useState(false);
     
     return (
         <div>
@@ -137,9 +140,6 @@ function StoreCart_View({ storeCart, user }: StoreCart_View_Props) {
                         <Button
                             className="flex w-full items-center justify-center gap-2 rounded-xl bg-(--app-theme) p-3 text-lg font-bold text-(--app-theme-text) transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                             onClick={() => {
-                                if (reqireRequestWebPush) {
-                                    setShowWebPushPopup(true);
-                                }
                                 order.request()
                             }}
                             disabled={order.waiting}
@@ -235,34 +235,34 @@ function CartItem({ cartItem, onUpdate, onRemove }: CartItem_Props) {
                                 update.waiting || remove.waiting ? "bg-(--app-theme-sub) text-(--app-theme-text-sub)" : "bg-(--background) text-(--text-color)"
                             ].join(" ")}
                         >
-                        <Button
-                            aria-label={cartItem.count > 1 ? "数量を1つ減らす" : "商品を削除"}
-                            className="rounded-full p-1 hover:bg-(--app-theme-sub)/20"
-                            onClick={() => {
-                                if (cartItem.count > 1) {
-                                    update.request(cartItem.count - 1);
-                                } else {
-                                    remove.request();
+                            <Button
+                                aria-label={cartItem.count > 1 ? "数量を1つ減らす" : "商品を削除"}
+                                className="rounded-full p-1 hover:bg-(--app-theme-sub)/20"
+                                onClick={() => {
+                                    if (cartItem.count > 1) {
+                                        update.request(cartItem.count - 1);
+                                    } else {
+                                        remove.request();
+                                    }
+                                }}
+                            >
+                                {
+                                    cartItem.count > 1 ? <Minus size={17} /> : <Trash size={16} />
                                 }
-                            }}
-                        >
-                            {
-                                cartItem.count > 1 ? <Minus size={17} /> : <Trash size={16} />
-                            }
-                        </Button>
-                        <span className="min-w-5 text-center text-sm font-bold">
-                            {cartItem.count}
-                        </span>
-                        <Button
-                            aria-label="数量を1つ増やす"
-                            className="rounded-full p-1 hover:bg-(--app-theme-sub)/20"
-                            onClick={() => {
-                                update.request(cartItem.count + 1);
-                            }}
-                        >
-                            <Plus size={17} />
-                        </Button>
-                    </div>
+                            </Button>
+                            <span className="min-w-5 text-center text-sm font-bold">
+                                {cartItem.count}
+                            </span>
+                            <Button
+                                aria-label="数量を1つ増やす"
+                                className="rounded-full p-1 hover:bg-(--app-theme-sub)/20"
+                                onClick={() => {
+                                    update.request(cartItem.count + 1);
+                                }}
+                            >
+                                <Plus size={17} />
+                            </Button>
+                        </div>
                         <Button
                             className="flex items-center gap-1 rounded-full px-2 py-1 text-sm text-(--text-color-sub) hover:bg-(--error)/10 hover:text-(--error)"
                             onClick={() => remove.request()}

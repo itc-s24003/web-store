@@ -1,6 +1,7 @@
 import { Prisma } from "@/libs/generated/prisma/client";
 import { db } from "../db";
 import { models } from "./type";
+import { cacheTag } from "next/cache";
 
 type Order_Filter = Partial<
     Prisma.OrderGetPayload<{
@@ -239,6 +240,18 @@ export const model = {
                         }
                     }
                 },
+                store: {
+                    select: {
+                        id: true,
+                        name: true,
+                        langMaps: {
+                            select: {
+                                name: true,
+                                langId: true
+                            }
+                        }
+                    }
+                },
                 _count: {
                     select: {
                         cartItems: true
@@ -246,8 +259,22 @@ export const model = {
                 }
             }
         })
+    },
+    async getCache(email: string, filter: Order_Filter) {
+        "use cache";
+        cacheTag(...genCacheTag(email));
+
+
+        return model.get(email, filter);
     }
 }
+
+
+
+function genCacheTag(email?: string) {
+    return email ? ["db-order", `db-order_email-${email}`] : ["db-order"];
+}
+
 
 
 export async function getAll(email: string, storeId: string, filter: Order_Filter): Promise<models["model"][]> {
@@ -286,6 +313,18 @@ export async function getAll(email: string, storeId: string, filter: Order_Filte
                                     langId: true
                                 }
                             }
+                        }
+                    }
+                }
+            },
+            store: {
+                select: {
+                    id: true,
+                    name: true,
+                    langMaps: {
+                        select: {
+                            name: true,
+                            langId: true
                         }
                     }
                 }
@@ -339,6 +378,18 @@ export async function get(email: string, id: string): Promise<models["model"] | 
                                     langId: true
                                 }
                             }
+                        }
+                    }
+                }
+            },
+            store: {
+                select: {
+                    id: true,
+                    name: true,
+                    langMaps: {
+                        select: {
+                            name: true,
+                            langId: true
                         }
                     }
                 }

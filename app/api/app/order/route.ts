@@ -15,7 +15,9 @@ export type AppAPI_order = app_api_map_gen<{
                 cartItemIds: string[]
             }
         },
-        res: app_api_response<undefined>
+        res: app_api_response<{
+            id: string
+        }>
     }
 }>
 
@@ -48,10 +50,12 @@ export const {
         const { storeId, cartItemIds } = body.data;
 
         try {
-            await AppDB.order.email.add(email, storeId, cartItemIds)
+            const orderId = await AppDB.order.email.add(email, storeId, cartItemIds)
             return NextResponse.json({
                 success: true,
-                data: undefined
+                data: {
+                    id: orderId
+                }
             })
         } catch (e) {
             console.log(e)

@@ -119,7 +119,7 @@ function View({ product }: ViewProps) {
                 <div className="flex gap-2 p-2 flex-wrap">
                     {
                         product?.items.map((item, i) => (
-                            <Link key={i} href={`/productGroup/${item.productGroup.id}`} className="xs:min-w-md flex-1">
+                            <Link key={i} href={`/productGroup/${item.productGroup.id}`} className="min-w-full sm:min-w-md flex-1">
                                 <View_Card_ProductGroup productGroup={item.productGroup}/>
                             </Link>
                         ))

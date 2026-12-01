@@ -13,7 +13,8 @@ import { useQR_Reader } from "@/libs/element/state/useQR_Reader";
 import { useVideo } from "@/libs/element/state/useVideo";
 import { View_Header } from "@/libs/element/view/header";
 import { ScanLine } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { use, useEffect, useRef, useState } from "react";
 
 type Props = {
     store: Promise<AppDB_Types["store"]["model"] | null>,
@@ -22,6 +23,11 @@ type Props = {
 } & AppDB_Types["_custom"]["base"]["model"]
 
 export function PageView({ store, user, ...base }: Props) {
+    const router = useRouter();
+    // const s = use(store);
+
+
+    
     const [showQR_Reader, setShowQR_Reader] = useState(false);
     
     const video = useRef<HTMLVideoElement>(null);
@@ -60,7 +66,7 @@ export function PageView({ store, user, ...base }: Props) {
 
     useEffect(() => {
         if (qr.qrText) {
-            
+            router.push(`./staff/order/${qr.qrText}`);
         }
     }, [qr.qrText]);
     

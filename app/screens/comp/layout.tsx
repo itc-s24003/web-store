@@ -1,0 +1,73 @@
+"use client"
+
+
+import { Button } from "@/libs/element/button"
+import { Bell, Menu } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import React, { useState } from "react"
+
+type Props = {
+    logoURL?: string,
+    title: string,
+    detail: string,
+    toast?: boolean | null,
+    navigation?: React.ReactNode,
+    children?: React.ReactNode
+}
+
+export function S_Layout({ logoURL, title, detail, toast, navigation, children }: Props) {
+    const [showNavigation, setShowNavigation] = useState(false);
+    
+    return (
+        <div className="w-full h-screen flex flex-col text-(--text-color) bg-(--background)">
+            <header className="flex py-3 px-8 pl-3 items-center bg-(--background-sub) text-black">
+                <div className="flex-1 flex gap-2 items-center">
+                    <Button onClick={() => setShowNavigation(c => !c)}
+                        className="hidden md:block bg-gray-200 p-2 rounded-full shrink-0 size-fit"
+                    >
+                        <Menu size={25} strokeWidth={3} color="gray" />
+                    </Button>
+                    <div className="size-12 bg-red-500">
+                        {logoURL && <Image src={logoURL} alt="logo" width={50} height={50} />}
+                    </div>
+                    <div>
+                        <h1 className="text-xl font-bold">{title}</h1>
+                        <p className="text-s font-bold text-(--app-theme-sub)/65">{detail}</p>
+                    </div>
+                </div>
+                {
+                    toast !== undefined && (
+                        toast === null ? (
+                            <Link href="/login">
+                                <span>ログイン</span>
+                            </Link>
+                        ) : (
+                            <Link href="/messages" className="relative p-2 border border-2 rounded-lg">
+                                <Bell size={25} />
+                                {toast && <span className="size-3 rounded-full bg-blue-500 absolute top-1 right-1" />}
+                            </Link>
+                        )
+                    )
+                }
+            </header>
+            <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+                <main className="flex-1 overflow-y-auto bg-(--background)">
+                    <div className="max-w-7xl mx-auto">
+                        {children}
+                    </div>
+                </main>
+                <nav
+                    className={[
+                        navigation ? "" : "hidden",
+                        "flex flex-col-reverse justify-end md:transition-all md:duration-500 ease-in-out",
+                        "md:w-sm bg-white md:absolute md:z-100 md:left-0 md:h-full",
+                        showNavigation ? "md:max-w-sm md:opacity-100" : "md:max-w-0 md:opacity-0 md:pointer-events-none",
+                    ].join(" ")}
+                >
+                    {navigation}
+                </nav>
+            </div>
+        </div>
+    )
+}

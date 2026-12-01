@@ -4,6 +4,7 @@ import { Styles } from "@/libs/element/style/style"
 import React, { use } from "react"
 import Link from "next/link"
 import { Loading } from "../../loading"
+import Image from "next/image"
 
 type Props = {
     store?: AppDB_Types["store"]["model"] | null
@@ -17,6 +18,17 @@ export const View_StoreHeader = {
         return (
             <div>
                 <div>
+                    {
+                        store?.img &&
+                        <div className="w-full h-45">
+                            <Image
+                                src={store.img.url}
+                                width={512}
+                                height={512}
+                                className="w-full h-full object-cover" alt={""}
+                            />
+                        </div>
+                    }
                     <h2
                         className={[
                             isLoading ? Styles.loadingText : "",

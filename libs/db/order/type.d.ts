@@ -45,6 +45,18 @@ type Model_Order = Prisma.OrderGetPayload<{
                 }
             }
         },
+        store: {
+            select: {
+                id: true,
+                name: true,
+                langMaps: {
+                    select: {
+                        name: true,
+                        langId: true
+                    }
+                }
+            }
+        },
         _count: {
             select: {
                 cartItems: true

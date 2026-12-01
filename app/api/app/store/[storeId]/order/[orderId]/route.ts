@@ -28,7 +28,7 @@ const PATCH_BODY = z.object({
 
 
 export const {
-
+    PATCH
 } = API_Route<AppAPI_store__storeId__order__orderId>({
     PATCH: async (req, { params }) => {
         const email = await AppAPI.session.getEmail();
@@ -38,8 +38,8 @@ export const {
 
         const permission = await AppAPI.permission.checkStaff(email, storeId);
         if (!permission) return AppAPI.response.genError.Unauthorized();
-        if (permission.isLock) return AppAPI.response.genError.Forbidden();
-        if (!permission.isStaff) return AppAPI.response.genError.Forbidden();
+        const allow = permission.isStaff || permission.isAdmin;
+        if (!allow) return AppAPI.response.genError.Forbidden();
 
         const body = PATCH_BODY.safeParse(await req.json());
 
