@@ -24,6 +24,7 @@ export function S_Layout({ logoURL, title, detail, toast, navigation, children }
             <header className="flex py-3 px-8 pl-3 items-center bg-(--background-sub) text-black">
                 <div className="flex-1 flex gap-2 items-center">
                     <Button onClick={() => setShowNavigation(c => !c)}
+                        hidden={navigation === undefined}
                         className="hidden md:block bg-gray-200 p-2 rounded-full shrink-0 size-fit"
                     >
                         <Menu size={25} strokeWidth={3} color="gray" />
