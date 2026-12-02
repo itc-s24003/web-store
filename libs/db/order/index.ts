@@ -25,8 +25,10 @@ export async function getAll(): Promise<models["model"][]> {
                         select: {
                             id: true,
                             name: true,
+                            description: true,
                             price: true,
                             stock: true,
+                            isStockAccurate: true,
                             img: {
                                 select: {
                                     url: true
@@ -38,6 +40,18 @@ export async function getAll(): Promise<models["model"][]> {
                                     langId: true
                                 }
                             }
+                        }
+                    }
+                }
+            },
+            store: {
+                select: {
+                    id: true,
+                    name: true,
+                    langMaps: {
+                        select: {
+                            name: true,
+                            langId: true
                         }
                     }
                 }

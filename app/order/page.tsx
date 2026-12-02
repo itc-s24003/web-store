@@ -21,7 +21,7 @@ export default async function Page() {
 
     
     const base = await AppDB._custom.base.getCache();
-    const orders = await AppDB.order.email.model.getCache(email, {
+    const orders = AppDB.order.email.model.get(email, {
         isCanceled: false,
         isReceived: false
     });

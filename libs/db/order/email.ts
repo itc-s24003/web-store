@@ -223,8 +223,10 @@ export const model = {
                             select: {
                                 id: true,
                                 name: true,
+                                description: true,
                                 price: true,
                                 stock: true,
+                                isStockAccurate: true,
                                 img: {
                                     select: {
                                         url: true
