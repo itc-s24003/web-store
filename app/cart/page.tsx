@@ -24,9 +24,9 @@ export default async function Page() {
     if (!permission) redirect("/login");
     if (permission.isLock) forbidden();
 
-    const base = await AppDB._custom.base.getCache();
-    const storeGroupCartItems = AppDB.cartItem.email.storeGroup.getCache(email);
-    const user = AppDB.user.email.detailMin.getCache(email);
+    // const base = await AppDB._custom.base.getCache();
+    const storeGroupCartItems = AppDB.cartItem.email.storeGroup.get(email);
+    // const user = AppDB.user.email.detailMin.getCache(email);
 
-    return <PageView items={storeGroupCartItems} user={user} {...base} />
+    return <PageView storeCarts={storeGroupCartItems} />
 }

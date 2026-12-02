@@ -139,7 +139,7 @@ export const detail = {
     }
 }
 
-function genCacheTag(id?: string) {
+export function genCacheTag(id?: string) {
     return id ? ["db-product", `db-product-${id}`] : ["db-product"];
 }
 
@@ -207,6 +207,6 @@ export async function getEdit(storeId: string): Promise<models["edit"][]> {
 
 
 export * as store from "./store"
-
+export * as top from "./top"
 
 export type { models } from "./type";

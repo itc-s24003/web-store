@@ -1,5 +1,4 @@
 import { cacheTag } from "next/cache";
-import { getCache } from "../_custom/base";
 import { db } from "../db";
 import { models } from "./type";
 
@@ -304,5 +303,7 @@ export async function getDisplay(): Promise<models["deisplay"][]> {
 }
 
 
+
+export * as product from "./product"
 
 export type { models } from "./type"

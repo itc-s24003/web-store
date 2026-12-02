@@ -1,9 +1,11 @@
+
+import * as _custom from "./_custom"
 import * as cartItem from "./cartItem"
+import * as customPage from "./customPage"
 import * as image from "./image"
 import * as language from "./language"
 import * as order from "./order"
 import * as product from "./product"
-import * as _custom from "./_custom"
 import * as productGroup from "./productGroup"
 import * as serviceKey from "./serviceKey"
 import * as staff from "./staff"
@@ -16,6 +18,7 @@ import * as userVerifyKey from "./userVerifyKey"
 export const AppDB = {
     _custom,
     cartItem,
+    customPage,
     image,
     language,
     order,
@@ -33,6 +36,7 @@ export const AppDB = {
 export type AppDB_Types = {
     _custom: _custom.models,
     cartItem: cartItem.models,
+    customPage: customPage.models,
     image: image.models,
     language: language.models,
     order: order.models,

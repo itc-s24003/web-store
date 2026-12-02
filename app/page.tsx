@@ -1,8 +1,6 @@
 
 import { AppDB } from "@/libs/db";
 import { PageView } from "./view";
-import { cacheLife } from "next/cache";
-import { APP_ENV } from "./env";
 import { AppAPI } from "@/libs/api";
 import { connection } from "next/server";
 
@@ -17,8 +15,10 @@ export default async function Page() {
     const base = await AppDB._custom.base.getCache();
     const productGroups = AppDB.productGroup.model.getCache();
     const user = email ? AppDB.user.email.detailMin.getCache(email) : undefined;
+    const customPages = AppDB.customPage.top.model.getCache();
+    const products = AppDB.product.top.model.getCache();
     
     return (
-        <PageView {...base} productGroups={productGroups} user={user}/>
+        <PageView customPages={customPages} {...base} productGroups={productGroups} products={products} user={user}/>
     );
 }

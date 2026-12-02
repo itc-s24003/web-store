@@ -36,7 +36,6 @@ export const { POST }: AppAPI_Route<AppAPI_store__storeId__productGroup> = {
         
         const { storeId } = await params;
         const permission = await AppAPI.permission.checkStaff(email, storeId)
-        console.log(permission)
         if (!permission) return AppAPI.response.genError.Unauthorized();
         if (!permission.isOwner) return AppAPI.response.genError.Forbidden();
 

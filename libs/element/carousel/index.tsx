@@ -1,3 +1,5 @@
+"use clie"
+
 import React, { useEffect, useState } from "react";
 import { Button } from "../button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -15,12 +17,14 @@ type Carousel_Props = {
     swipeThreshold?: number,
 
     nextToastElement?: React.ReactNode,
-    prevToastElement?: React.ReactNode
+    prevToastElement?: React.ReactNode,
+
+    autoHidden?: boolean,
 }
 
-export function Carousel({children, className, autoPlayInterval, showIndicators = false, showNavigation = false, defaultIndex = 0, navigationClassName, navigationClassNameL, navigationClassNameR, swipeThreshold = 50, nextToastElement, prevToastElement}: Carousel_Props) {
+export function Carousel({children, className, autoPlayInterval, showIndicators = false, showNavigation = false, defaultIndex = 0, navigationClassName, navigationClassNameL, navigationClassNameR, swipeThreshold = 50, nextToastElement, prevToastElement, autoHidden = false}: Carousel_Props) {
     const [i, setI] = useState(defaultIndex);
-    const elements = Array.isArray(children) ? children : [children];
+    const elements = (Array.isArray(children) ? children : [children]).filter(c => !!c);
 
     useEffect(() => {
         if (autoPlayInterval === undefined) return;
@@ -47,12 +51,13 @@ export function Carousel({children, className, autoPlayInterval, showIndicators 
 
 
     const currentIndex = Math.abs(i % elements.length);
-    if (currentIndex !== i) setI(currentIndex);
+    if (Number.isSafeInteger(currentIndex) && currentIndex !== i) setI(currentIndex);
     
     const navClass = `${navigationClassName} h-full w-1/5 max-w-20 flex items-center justify-center hover:bg-black/50`
     
     return (
         <div
+            hidden={elements.length === 0 && autoHidden}
             className={[
                 "relative flex",
                 className

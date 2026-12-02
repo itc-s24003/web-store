@@ -27,6 +27,18 @@ erDiagram
   String systemTextId FK
   String langId FK
 }
+"TopCustomPage" {
+  String id PK
+  String customPageId FK,UK
+}
+"TopProductGroup" {
+  String id PK
+  String productGroupId FK,UK
+}
+"TopProduct" {
+  String id PK
+  String productId FK,UK
+}
 "Store" {
   String id PK
   String name
@@ -143,6 +155,8 @@ erDiagram
   String id PK
   String storeId FK
   String title
+  String description
+  String imgId FK "nullable"
   Boolean isPublished
 }
 "CustomPageComponent" {
@@ -186,6 +200,9 @@ erDiagram
 "Image" }o--o| "Store" : store
 "SystemTextLangMap" }o--|| "SystemText" : systemText
 "SystemTextLangMap" }o--|| "Language" : lang
+"TopCustomPage" |o--|| "CustomPage" : customPage
+"TopProductGroup" |o--|| "ProductGroup" : productGroup
+"TopProduct" |o--|| "Product" : product
 "Store" }o--o| "Image" : img
 "Store" }o--o| "Message" : readyMessage
 "StoreLangMap" }o--|| "Store" : store
@@ -218,6 +235,7 @@ erDiagram
 "Message" }o--o| "User" : user
 "UserMessageFlag" |o--|| "Message" : message
 "CustomPage" }o--|| "Store" : store
+"CustomPage" }o--o| "Image" : img
 "CustomPageComponent" }o--o| "CustomPage" : customPage
 "CustomPageComponent" }o--o| "Image" : img
 "CustomPageComponent" }o--o| "ProductGroup" : productGroup
@@ -259,6 +277,27 @@ Properties as follows:
 - `text`:
 - `systemTextId`:
 - `langId`:
+
+### `TopCustomPage`
+
+Properties as follows:
+
+- `id`:
+- `customPageId`:
+
+### `TopProductGroup`
+
+Properties as follows:
+
+- `id`:
+- `productGroupId`:
+
+### `TopProduct`
+
+Properties as follows:
+
+- `id`:
+- `productId`:
 
 ### `Store`
 
@@ -424,6 +463,8 @@ Properties as follows:
 - `id`:
 - `storeId`:
 - `title`:
+- `description`:
+- `imgId`:
 - `isPublished`:
 
 ### `CustomPageComponent`
