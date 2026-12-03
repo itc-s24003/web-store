@@ -23,7 +23,7 @@ function ProductGroupCard({ name, productCount }: (typeof productGroups)[number]
                     className="object-cover"
                 />
             </div>
-            <div className="flex flex-1 items-center justify-between gap-2">
+            <div className="flex flex-1 justify-between gap-2">
                 <div>
                     <h3 className="font-bold">{name}</h3>
                     <p className="mt-1 flex items-center gap-1 text-sm text-(--text-color-sub)">
