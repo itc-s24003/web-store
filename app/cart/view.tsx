@@ -74,6 +74,15 @@ type StoreCart_Props = {
 function StoreCart({ storeCart, onUpdate }: StoreCart_Props) {
     const totalPrice = storeCart.cartItems.reduce((acc, item) => acc + (item.product.price * item.count), 0);
     
+    const add = useAPI(async () => {
+        const cartItems = storeCart.cartItems.filter(item => item.count <= item.product.stock);
+        const res = await API_Client.order.add(storeCart.id, cartItems.map(item => item.id));
+        if (res?.body.success) {
+
+        }
+    })
+    
+    
     
     
     return (
@@ -99,6 +108,7 @@ function StoreCart({ storeCart, onUpdate }: StoreCart_Props) {
                         {
                             storeCart.cartItems.map((item) => (
                                 <CartItem
+                                    disabled={add.waiting}
                                     key={item.id}
                                     cartItem={item}
                                     onUpdate={(newItem) => {
@@ -110,7 +120,7 @@ function StoreCart({ storeCart, onUpdate }: StoreCart_Props) {
                         }
                     </div>
                     <Button className="w-full rounded-xl bg-(--app-theme) py-3 font-bold text-(--app-theme-text) transition-opacity hover:opacity-90">
-                        この店舗で注文する
+                        注文を確定する
                     </Button>
                 </div>
             </div>
@@ -125,10 +135,11 @@ function StoreCart({ storeCart, onUpdate }: StoreCart_Props) {
 
 type CartItem_Props = {
     cartItem: AppDB_Types["cartItem"]["model"],
-    onUpdate: (cartItem?: AppDB_Types["cartItem"]["model"]) => void
+    onUpdate: (cartItem?: AppDB_Types["cartItem"]["model"]) => void,
+    disabled?: boolean
 }
 
-function CartItem({ cartItem, onUpdate }: CartItem_Props) {
+function CartItem({ cartItem, onUpdate, disabled = false }: CartItem_Props) {
 
     const [quantity, setQuantity] = useState(cartItem.count);
 
@@ -170,6 +181,7 @@ function CartItem({ cartItem, onUpdate }: CartItem_Props) {
                         <p className="mt-1 line-clamp-2 text-sm text-(--text-color-sub)">{cartItem.product.description}</p>
                     </div>
                     <Button
+                        disabled={disabled || update.waiting}
                         aria-label="商品を削除"
                         className="rounded-full p-2 text-(--text-color-sub) hover:bg-(--error)/10 hover:text-(--error) shrink-0 size-fit"
                     >
@@ -185,7 +197,7 @@ function CartItem({ cartItem, onUpdate }: CartItem_Props) {
                         <p className={[
                             update.waiting ? "opacity-100" : "opacity-0",
                         ].join(" ")}>保存中</p>
-                        <Quantity value={quantity} onChange={setQuantity} disabled={update.waiting}/>
+                        <Quantity value={quantity} onChange={setQuantity} disabled={disabled || update.waiting}/>
                     </span>
                 </div>
             </div>

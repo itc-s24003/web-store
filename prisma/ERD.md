@@ -53,6 +53,21 @@ erDiagram
   String storeId FK
   String langId FK
 }
+"StoreTopProductGroup" {
+  String id PK
+  String storeId FK
+  String productGroupId FK
+}
+"StoreTopProduct" {
+  String id PK
+  String storeId FK
+  String productId FK
+}
+"StoreTopCustomPage" {
+  String id PK
+  String storeId FK
+  String customPageId FK
+}
 "ProductGroup" {
   String id PK
   String name
@@ -207,6 +222,12 @@ erDiagram
 "Store" }o--o| "Message" : readyMessage
 "StoreLangMap" }o--|| "Store" : store
 "StoreLangMap" }o--|| "Language" : lang
+"StoreTopProductGroup" }o--|| "Store" : store
+"StoreTopProductGroup" }o--|| "ProductGroup" : productGroup
+"StoreTopProduct" }o--|| "Store" : store
+"StoreTopProduct" }o--|| "Product" : product
+"StoreTopCustomPage" }o--|| "Store" : store
+"StoreTopCustomPage" }o--|| "CustomPage" : customPage
 "ProductGroup" }o--|| "Store" : store
 "ProductGroup" }o--o| "Image" : img
 "ProductGroupLangMap" }o--|| "ProductGroup" : productGroup
@@ -318,6 +339,30 @@ Properties as follows:
 - `description`:
 - `storeId`:
 - `langId`:
+
+### `StoreTopProductGroup`
+
+Properties as follows:
+
+- `id`:
+- `storeId`:
+- `productGroupId`:
+
+### `StoreTopProduct`
+
+Properties as follows:
+
+- `id`:
+- `storeId`:
+- `productId`:
+
+### `StoreTopCustomPage`
+
+Properties as follows:
+
+- `id`:
+- `storeId`:
+- `customPageId`:
 
 ### `ProductGroup`
 

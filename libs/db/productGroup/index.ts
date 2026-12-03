@@ -305,5 +305,6 @@ export async function getDisplay(): Promise<models["deisplay"][]> {
 
 
 export * as product from "./product"
+export * as storeTop from "./storeTop"
 
 export type { models } from "./type"

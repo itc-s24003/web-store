@@ -136,6 +136,10 @@ model Store {
 
   messageTemplates MessageTemplate[]
   customPages      CustomPage[]
+
+  topProductGroups StoreTopProductGroup[]
+  topProducts      StoreTopProduct[]
+  topCustomPages   StoreTopCustomPage[]
 }
 
 model StoreLangMap {
@@ -153,6 +157,43 @@ model StoreLangMap {
 
   @@unique([storeId, langId])
 }
+
+
+
+model StoreTopProductGroup {
+  id              String    @id @default(ulid())
+
+  storeId         String
+  store           Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  productGroupId  String
+  productGroup    ProductGroup @relation(fields: [productGroupId], references: [id], onDelete: Cascade)
+}
+
+
+model StoreTopProduct {
+  id              String    @id @default(ulid())
+
+  storeId         String
+  store           Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  productId       String
+  product         Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+
+model StoreTopCustomPage {
+  id              String    @id @default(ulid())
+
+  storeId         String
+  store           Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  customPageId    String
+  customPage      CustomPage @relation(fields: [customPageId], references: [id], onDelete: Cascade)
+}
+
+
+
 
 
 
@@ -178,6 +219,7 @@ model ProductGroup {
 
   pageComponents CustomPageComponent[]
   top             TopProductGroup? 
+  storeTop        StoreTopProductGroup[]
 
   @@unique([id, storeId])
 }
@@ -238,7 +280,7 @@ model Product {
   messages              Message[]
   customPageComponents  CustomPageComponent[]
   top                   TopProduct?
-
+  storeTop              StoreTopProduct[]
 }
 
 model ProductLangMap {
@@ -466,9 +508,10 @@ model CustomPage {
   img         Image?  @relation(fields: [imgId], references: [id], onDelete: SetNull)
   components CustomPageComponent[]
   top         TopCustomPage?
+  storeTop    StoreTopCustomPage[]
 }
 
-model CustomPageComponent {{pages.length > 1}
+model CustomPageComponent {
   id        String  @id @default(ulid())
 
   index     Int

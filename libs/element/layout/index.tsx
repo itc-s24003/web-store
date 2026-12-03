@@ -74,7 +74,7 @@ export function AppLayout({ logoURL, title, detail, toast, navigation, children 
             </header>
             <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
                 <main className="flex-1 overflow-y-auto bg-(--background)">
-                    <div className="max-w-7xl mx-auto p-4">
+                    <div className="max-w-7xl mx-auto px-4">
                         {children}
                     </div>
                 </main>

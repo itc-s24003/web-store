@@ -9,7 +9,7 @@ export function PageView() {
     return (
         <S_Layout title={"ストア名"} detail={"store"} toast={null} navigation={<S_Navigation />}>
             <div className="mx-auto flex w-full flex-col gap-6 p-4 pb-10 sm:p-6">
-                <View_StoreFrontHeader storeName="ストア名" imageSrc="/picture.png" />
+                {/* <View_StoreFrontHeader storeName="ストア名" imageSrc="/picture.png" /> */}
 
                 <Field name={"おすすめ商品"} href="./product">
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">

@@ -207,6 +207,7 @@ export async function getEdit(storeId: string): Promise<models["edit"][]> {
 
 
 export * as store from "./store"
+export * as storeTop from "./storeTop"
 export * as top from "./top"
 
 export type { models } from "./type";

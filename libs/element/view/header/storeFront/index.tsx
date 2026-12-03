@@ -1,35 +1,39 @@
+import { AppDB_Types } from "@/libs/db";
 import Image from "next/image";
+import Link from "next/link";
 
 type Props = {
-    storeName: string;
-    imageSrc: string;
+    store: AppDB_Types["store"]["model"],
 };
 
-export function View_StoreFrontHeader({ storeName, imageSrc }: Props) {
+export function View_StoreFrontHeader({ store }: Props) {
     return (
-        <section className="overflow-hidden rounded-3xl border border-(--container-background-sub)/50 bg-(--container-background) shadow-sm">
+        <section className="overflow-hidden rounded-b-3xl border border-(--container-background-sub)/50 bg-(--container-background) shadow-sm">
             <div className="relative min-h-44 h-50 md:h-64 w-full overflow-hidden bg-(--container-background-sub) sm:min-h-64">
-                <Image
-                    src={imageSrc}
-                    alt="ストアのイメージ"
-                    className="object-cover w-full"
-                    width={800}
-                    height={350}
-                />
+                {
+                    store.img &&
+                    <Image
+                        src={store.img.url}
+                        alt="ストアのイメージ"
+                        className="object-cover w-full"
+                        width={800}
+                        height={350}
+                    />
+                }
+                <h2 className="absolute left-0 bottom-0 bg-(--background) text-2xl font-bold text-(--text-color) p-2 sm:p-3">
+                    {store.name}
+                </h2>
             </div>
-            <h2 className="text-2xl font-bold text-(--text-color) p-4 sm:p-6">
-                {storeName}
-            </h2>
-            <nav className="grid grid-cols-3 gap-2 border-t border-(--container-background-sub)/50 bg-(--background-sub) p-1.5">
-                <div className="rounded-xl bg-(--app-theme-sub) p-3 text-center text-sm font-bold text-(--app-theme-text)">
+            <nav className="flex border-t border-(--container-background-sub)">
+                <Link href={`/store/${store.id}`} className="flex-1 bg-(--background) flex items-center justify-center p-3 hover:bg-(--app-theme) hover:text-(--app-theme-text) transition-colors">
                     ホーム
-                </div>
-                <div className="rounded-xl p-3 text-center text-sm font-bold text-(--text-color-sub)">
+                </Link>
+                <Link href={`/store/${store.id}/product`} className="flex-1 bg-(--background) flex items-center justify-center p-3 hover:bg-(--app-theme) hover:text-(--app-theme-text) transition-colors">
                     商品一覧
-                </div>
-                <div className="rounded-xl p-3 text-center text-sm font-bold text-(--text-color-sub)">
+                </Link>
+                <Link href={`/store/${store.id}/page`} className="flex-1 bg-(--background) flex items-center justify-center p-3 hover:bg-(--app-theme) hover:text-(--app-theme-text) transition-colors">
                     記事
-                </div>
+                </Link>
             </nav>
         </section>
     );
