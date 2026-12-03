@@ -127,9 +127,6 @@ function CartItem({ cartItem }: CartItem_Props) {
                     <h3 className="font-bold">{cartItem.product.name}</h3>
                     <p className="mt-1 text-sm text-(--text-color-sub)">数量：{cartItem.count}点</p>
                 </div>
-                <p className="shrink-0 font-bold text-(--app-theme)">
-                    ¥{cartItem.product.price * cartItem.count}
-                </p>
             </div>
         </article>
     )

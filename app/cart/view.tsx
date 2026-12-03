@@ -119,7 +119,9 @@ function StoreCart({ storeCart, onUpdate }: StoreCart_Props) {
                             ))
                         }
                     </div>
-                    <Button className="w-full rounded-xl bg-(--app-theme) py-3 font-bold text-(--app-theme-text) transition-opacity hover:opacity-90">
+                    <Button
+                    onClick={() => add.request()}
+                    className="w-full rounded-xl bg-(--app-theme) py-3 font-bold text-(--app-theme-text) transition-opacity hover:opacity-90">
                         注文を確定する
                     </Button>
                 </div>
@@ -189,10 +191,6 @@ function CartItem({ cartItem, onUpdate, disabled = false }: CartItem_Props) {
                     </Button>
                 </div>
                 <div className="mt-3 flex items-center justify-between">
-                    <div className="flex items-center">
-                        <Price className="text-lg font-bold text-(--app-theme)">100</Price>
-                        <p className="text-sm text-(--text-color-sub)">/1点</p>
-                    </div>
                     <span>
                         <p className={[
                             update.waiting ? "opacity-100" : "opacity-0",
