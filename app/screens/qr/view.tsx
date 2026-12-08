@@ -6,6 +6,7 @@ import { S_Navigation } from "../comp/navigation";
 import { QRCodeSVG } from "qrcode.react";
 
 export function PageView() {
+    // !!!temp: 仮の有効期限。実際のQR発行時刻から算出するようにする
     //仮の期限
     const expireTime = 5 * 60 * 1000;
     
@@ -32,6 +33,7 @@ export function PageView() {
                     お店でQRコードを提示してください
                 </h2>
                 <div className="rounded-2xl border border-(--app-theme)/25 bg-white p-3 shadow-md">
+                    {/* !!!temp: 仮のQRコード内容 */}
                     <QRCodeSVG value={"test qr text"} size={250} />
                 </div>
                 <div className="rounded-xl border border-(--app-theme)/20 bg-(--app-theme)/10 px-8 py-4 text-center text-(--app-theme-sub)">

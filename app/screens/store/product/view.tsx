@@ -2,6 +2,7 @@ import { S_Layout } from "@/app/screens/comp/layout";
 import { S_Navigation } from "@/app/screens/comp/navigation";
 import Image from "next/image";
 
+// !!!temp: 仮の商品一覧データ
 const products = [
     { name: "まつりカレー", description: "スパイス香る定番メニュー", price: 500 },
     { name: "季節のスイーツ", description: "季節限定の手作りスイーツ", price: 350 },

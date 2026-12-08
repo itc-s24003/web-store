@@ -1,7 +1,7 @@
 import { API_Route } from "@/libs/api/route";
 import { app_api_map_gen, app_api_response } from "../../../api";
 import { AppAPI } from "@/libs/api";
-import { AppDB } from "@/libs/db";
+import { AppDB, AppDB_Types } from "@/libs/db";
 import { NextResponse } from "next/server";
 import z from "zod";
 import { AppCrypto } from "@/libs/crypto/crypto";
@@ -15,14 +15,14 @@ export type AppAPI_store__storeId__staff = app_api_map_gen<{
                 email: string;
             }
         },
-        res: app_api_response<undefined>
+        res: app_api_response<AppDB_Types["staff"]["edit"]>
     }
 }>
 
 
 
 const POST_BODY = z.object({
-    email: z.string()
+    email: z.email()
 })
 
 export const {
@@ -50,10 +50,10 @@ export const {
 
         try {
             const rawEmail = AppCrypto.encrypt(body.data.email);
-            await AppDB.staff.store.add_email(storeId, rawEmail, false);
+            const staff = await AppDB.staff.store.add_email(storeId, rawEmail, false);
             return NextResponse.json({
                 success: true,
-                data: undefined
+                data: staff
             })
 
         } catch (e) {

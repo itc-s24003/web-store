@@ -47,13 +47,11 @@ export function add_email(storeId: string, email: string, isOwner: boolean): Pro
     })
 }
 
-export function update(storeId: string, userId: string, isOwner: boolean): Promise<AppDB_Types["staff"]["edit"]> {
+export function update(storeId: string, staffId: string, isOwner: boolean): Promise<AppDB_Types["staff"]["edit"]> {
     return db.staff.update({
         where: {
-            storeId_userId: {
-                storeId,
-                userId
-            }
+            id: staffId,
+            storeId
         },
         data: {
             isOwner
@@ -62,13 +60,11 @@ export function update(storeId: string, userId: string, isOwner: boolean): Promi
 }
 
 
-export function remove(storeId: string, userId: string) {
+export function remove(storeId: string, staffId: string) {
     return db.staff.delete({
         where: {
-            storeId_userId: {
-                storeId,
-                userId
-            }
+            id: staffId,
+            storeId
         },
         select: {
             id: true
@@ -86,4 +82,20 @@ export function get(storeId: string, email: string) {
             }
         }
     })
+}
+
+
+export const edit = {
+    gets(storeId: string): Promise<AppDB_Types["staff"]["edit"][]> {
+        return db.staff.findMany({
+            where: {
+                storeId
+            },
+            select: {
+                id: true,
+                userId: true,
+                isOwner: true
+            }
+        })
+    }
 }

@@ -11,7 +11,7 @@ export type AppAPI_store__storeId__staff__staffId = app_api_map_gen<{
             pathParams: "storeId" | "staffId",
             params: undefined,
             body: {
-                isAdmin: boolean
+                isOwner: boolean
             }
         },
         res: app_api_response<undefined>
@@ -30,7 +30,7 @@ export type AppAPI_store__storeId__staff__staffId = app_api_map_gen<{
 
 
 const PATCH_BODY = z.object({
-    isAdmin: z.boolean()
+    isOwner: z.boolean()
 })
 
 
@@ -58,17 +58,18 @@ export const {
             return AppAPI.response.genError.BadRequest();
         }
 
-        const { isAdmin } = body.data;
+        const { isOwner } = body.data;
 
         try {
             // 指定されたスタッフの管理者権限を更新する。
-            await AppDB.staff.store.update(storeId, staffId, isAdmin);
+            await AppDB.staff.store.update(storeId, staffId, isOwner);
             return NextResponse.json({
                 success: true,
                 data: undefined
             })
 
         } catch (e) {
+            console.error(e);
             return AppAPI.response.genError.ServerError()
             
         }

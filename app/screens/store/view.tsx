@@ -13,6 +13,7 @@ export function PageView() {
 
                 <Field name={"おすすめ商品"} href="./product">
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                        {/* !!!temp: 仮のおすすめ商品一覧 */}
                         {[
                             { name: "まつりカレー", price: "500円" },
                             { name: "季節のスイーツ", price: "350円" },

@@ -46,6 +46,7 @@ function MessageCard({ message }: { message: Message }) {
 }
 
 export function PageView() {
+    // !!!temp: 仮のお知らせ一覧データ
     const messages = [
         {
             title: "まつり開催のお知らせ",

@@ -11,32 +11,6 @@ dbの型や操作が足りないまたは、不明な場合は、実装を中止
 
 
 
-
-
-# APIの呼び出し
-[useAPI](/libs/element/state/useAPI/index.ts)  
-useAPIを使用して、APIの呼び出しを行ってください。  
-```ts
-// 呼び出し用のラッパー
-const add = useAPI(async () => {
-    if (!data) return;
-    
-    // API本体
-    const res = await API_Client.cartItem.add(data.store.id, data.id, quantity);
-})
-
-// ~~~
-
-// APIの呼び出し
-<button onClick={() => add.request()}>
-    // 呼び出しの状態
-    {
-        add.waiting ? "追加中..." : "カートに追加"
-    }
-</button>
-```
-
-
 # APIの構成-サーバー
 APIルート内の`route.ts`ファイルでは、APIのエンドポイントを定義します。
 エンドポイントは、`[app_api_map_gen](/app/api/app/api.d.ts)`を使用してHTTPメソッドごとの共通の型定義を行う必要があります。  
@@ -164,4 +138,32 @@ export function remove(storeId: string, productId: string) {
 
 }
 
+```
+
+
+
+# APIの呼び出し-クライアント
+[API_Client](/app/api/app/client.ts)を使用して、API本体の呼び出しを行ってください。
+[useAPI](/libs/element/state/useAPI/index.ts)を使用して、APIをラップして呼び出しを行ってください。  
+```ts
+import { useAPI } from "@libs/element/state/useAPI";
+import { API_Client } from "@/app/api/app/client";
+
+// 呼び出し用のラッパー
+const add = useAPI(async () => {
+    if (!data) return;
+    
+    // API本体
+    const res = await API_Client.cartItem.add(data.store.id, data.id, quantity);
+})
+
+// ~~~
+
+// APIの呼び出し
+<button onClick={() => add.request()}>
+    // 呼び出しの状態
+    {
+        add.waiting ? "追加中..." : "カートに追加"
+    }
+</button>
 ```

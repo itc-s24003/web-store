@@ -2,6 +2,7 @@ import { S_Layout } from "@/app/screens/comp/layout";
 import { S_Navigation } from "@/app/screens/comp/navigation";
 import Image from "next/image";
 
+// !!!temp: 仮の注文一覧データ
 const products = [
     { name: "まつりカレー", orderedAt: "2026年11月30日", quantity: 1, price: 500, status: "未受け取り", statusClass: "bg-(--warning)/12 text-(--warning)" },
     { name: "季節のスイーツ", orderedAt: "2026年11月29日", quantity: 2, price: 350, status: "受取済み", statusClass: "bg-(--success)/12 text-(--success)" },

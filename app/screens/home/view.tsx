@@ -63,6 +63,7 @@ function FeaturedArticle() {
 }
 
 function ProductGroups() {
+    // !!!temp: 仮の商品グループ一覧
     const groups = ["飲食・スイーツ", "ワークショップ", "グッズ"];
 
     return (
@@ -96,6 +97,7 @@ function ProductGroups() {
 }
 
 function Products() {
+    // !!!temp: 仮の商品一覧データ
     const products = [
         { name: "まつりカレー", description: "まつり限定のスパイシーカレー", price: 500 },
         { name: "季節のスイーツ", description: "甘くてやさしいデザート", price: 350 },

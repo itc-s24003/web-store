@@ -6,3 +6,5 @@ export function add(storeId: string, email: string) {
         email
     })
 }
+
+export * from "./[staffId]/client"
