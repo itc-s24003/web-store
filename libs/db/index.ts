@@ -7,6 +7,7 @@ import * as language from "./language"
 import * as order from "./order"
 import * as product from "./product"
 import * as productGroup from "./productGroup"
+import * as productGroupItem from "./productGroupItem"
 import * as serviceKey from "./serviceKey"
 import * as staff from "./staff"
 import * as store from "./store"
@@ -24,6 +25,7 @@ export const AppDB = {
     order,
     product,
     productGroup,
+    productGroupItem,
     serviceKey,
     staff,
     store,
@@ -42,6 +44,7 @@ export type AppDB_Types = {
     order: order.models,
     product: product.models,
     productGroup: productGroup.models,
+    productGroupItem: productGroupItem.models,
     serviceKey: serviceKey.models,
     staff: staff.models,
     store: store.models,

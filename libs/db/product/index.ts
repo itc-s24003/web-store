@@ -29,12 +29,13 @@ export async function getTop(): Promise<models["model"][]> {
     })
 }
 
-export async function add(storeId: string, name: string, description: string, price: number): Promise<models["edit"]> {
+export async function add(storeId: string, name: string, description: string, price: number, imgId?: string): Promise<models["edit"]> {
     return db.product.create({
         data: {
             storeId,
             name,
             description,
+            imgId,
             price
         },
         select: {

@@ -135,6 +135,45 @@ type Model_ProductGroup_Edit = Prisma.ProductGroupGetPayload<{
                 name: true,
                 langId: true
             }
+        },
+
+        items: {
+            select: {
+                id: true,
+                product: {
+                    select: {
+                        id: true,
+                        name: true,
+
+                        img: {
+                            select: {
+                                url: true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}>
+
+
+
+type Model_Min = Prisma.ProductGroupGetPayload<{
+    select: {
+        id: true,
+        name: true,
+
+        img: {
+            select: {
+                url: true
+            }
+        },
+
+        _count: {
+            select: {
+                items: true
+            }
         }
     }
 }>
@@ -148,5 +187,6 @@ export type models = {
     detail: Model_ProductGroupDetail,
     deisplay: Model_ProductDisplay,
 
-    edit: Model_ProductGroup_Edit
+    edit: Model_ProductGroup_Edit,
+    min: Model_Min
 }

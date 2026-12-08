@@ -30,31 +30,32 @@ export function AppView({ className, ...props }: React.JSX.IntrinsicElements["di
 type Props = {
     logoURL?: string,
     title: string,
-    detail: string,
+    detail?: string,
     toast?: boolean | null,
     navigation?: React.ReactNode,
-    children?: React.ReactNode
+    children?: React.ReactNode,
+    initialShowNavigation?: boolean
 }
 
-export function AppLayout({ logoURL, title, detail, toast, navigation, children }: Props) {
-    const [showNavigation, setShowNavigation] = useState(false);
+export function AppLayout({ logoURL, title, detail, toast, navigation, children, initialShowNavigation = false }: Props) {
+    const [showNavigation, setShowNavigation] = useState(initialShowNavigation);
     
     return (
-        <div className="w-full h-screen flex flex-col text-(--text-color) bg-(--background)">
-            <header className="flex py-3 px-8 pl-3 items-center bg-(--background-sub) text-black">
+        <div className="w-full h-dvh flex flex-col text-(--text-color) bg-(--background)">
+            <header className="flex py-3 px-8 pl-3 items-center bg-(--app-theme-background) text-(--app-theme-text)">
                 <div className="flex-1 flex gap-2 items-center">
                     <Button onClick={() => setShowNavigation(c => !c)}
                         hidden={navigation === undefined}
-                        className="hidden md:block bg-gray-200 p-2 rounded-full shrink-0 size-fit"
+                        className="hidden md:block bg-(--app-theme-background-sub) p-2 rounded-full shrink-0 size-fit"
                     >
-                        <Menu size={25} strokeWidth={3} color="gray" />
+                        <Menu size={25} strokeWidth={3} className="text-(--app-theme-text-sub)" />
                     </Button>
                     <div className="size-12 bg-red-500">
                         {logoURL && <Image src={logoURL} alt="logo" width={50} height={50} />}
                     </div>
-                    <div>
-                        <h1 className="text-xl font-bold">{title}</h1>
-                        <p className="text-s font-bold text-(--app-theme-sub)/65">{detail}</p>
+                    <div className="">
+                        <h1 className="text-xl font-bold min-h-lh">{title}</h1>
+                        <p className="text-s font-bold text-(--app-theme-text-sub) min-h-lh">{detail}</p>
                     </div>
                 </div>
                 {
@@ -81,8 +82,8 @@ export function AppLayout({ logoURL, title, detail, toast, navigation, children 
                 <nav
                     className={[
                         navigation ? "" : "hidden",
-                        "flex flex-col-reverse justify-end md:transition-all md:duration-500 ease-in-out",
-                        "md:w-sm bg-white md:absolute md:z-100 md:left-0 md:h-full",
+                        "flex flex-col-reverse justify-end md:transition-all md:duration-500 ease-in-out bg-(--app-theme-background-sub) text-(--app-theme-text)",
+                        "md:w-sm md:absolute md:z-100 md:left-0 md:h-full",
                         showNavigation ? "md:max-w-sm md:opacity-100" : "md:max-w-0 md:opacity-0 md:pointer-events-none",
                     ].join(" ")}
                 >

@@ -8,6 +8,7 @@ export function update(storeId: string, data: AppAPI_store__storeId["PATCH"]["re
 
 
 
+export * as image from "./image/client"
 export * as order from "./order/client"
 export * as product from "./product/client"
 export * as productGroup from "./productGroup/client"

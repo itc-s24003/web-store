@@ -2,8 +2,10 @@ import { Button } from "@/libs/element/button"
 import { Popup } from "@/libs/element/popup"
 import { Prisma } from "@/libs/generated/prisma/client"
 import Image from "next/image"
-import React from "react"
-import { Package } from "lucide-react"
+import React, { use, useState } from "react"
+import { Package, Search } from "lucide-react"
+import { Picker, Picker_Props } from ".."
+import { genPromiseProps } from "@/libs/element/view/type.gen"
 
 type MinModel = Prisma.ProductGetPayload<{
     select: {
@@ -19,40 +21,22 @@ type MinModel = Prisma.ProductGetPayload<{
 
 type Props<model extends MinModel> = {
     products: model[],
-    onSelect: (product: model) => void,
-    onCancel?: () => void,
-    hidden?: boolean
-}
+    onSelect: (product: model) => void
+} & Picker_Props;
 
-export function Picker_Product<model extends MinModel>({ products, onSelect, onCancel, hidden }: Props<model>) {
+export function Picker_Product<model extends MinModel>({ title, subtitle, products, onSelect, ...props }: Props<model>) {
     return (
-        <Popup
-            hidden={hidden}
-        >
-            <section className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-(--container-background-sub)/50 bg-(--container-background) text-(--text-color) shadow-2xl">
-                <header className="flex items-start justify-between gap-4 border-b border-(--container-background-sub)/50 px-5 py-4 sm:px-6">
-                    <div>
-                        <h2 className="text-lg font-bold sm:text-xl">商品を選択</h2>
-                        <p className="mt-1 text-sm text-(--text-color-sub)">追加する商品を選んでください</p>
-                    </div>
-                    <Button
-                        onClick={onCancel}
-                        className="shrink-0 rounded-lg border border-(--container-background-sub)/60 px-4 py-2 text-sm font-semibold text-(--text-color-sub) transition-colors hover:bg-(--background)"
-                    >
-                        キャンセル
-                    </Button>
-                </header>
-                <div className="grid gap-3 overflow-y-auto p-4 sm:grid-cols-2 sm:p-5">
-                    {products.map((product) => (
-                        <ProductPrev
-                            key={product.id}
-                            product={product}
-                            onClick={() => onSelect(product)}
-                        />
-                    ))}
-                </div>
-            </section>
-        </Popup>
+        <Picker title={title ?? "商品を選択"} subtitle={subtitle ?? "商品を選んでください"} {...props}>
+            <div className="grid gap-3 overflow-y-auto p-4 sm:grid-cols-2 sm:p-5">
+                {products.map((product) => (
+                    <ProductPrev
+                        key={product.id}
+                        product={product}
+                        onClick={() => onSelect(product)}
+                    />
+                ))}
+            </div>
+        </Picker>
     )
 }
 
@@ -88,5 +72,51 @@ function ProductPrev<model extends MinModel>({ product, className, ...props }: P
                 <h3 className="truncate font-semibold">{product.name}</h3>
             </div>
         </Button>
+    )
+}
+
+
+
+
+
+type Promise_Picker_Product_Props<model extends MinModel> = genPromiseProps<Props<model>, "products">
+
+export function Promise_Picker_Product<model extends MinModel>({ products, ...props }: Promise_Picker_Product_Props<model>) {
+    const [data, setData] = useState(use(products));
+
+
+    const [showProductSearch, setShowProductSearch] = useState(false);
+    const [productId, setProductId] = useState<string>("");
+    
+    return (
+        <>
+            <Picker_Product
+                products={data}
+                navigation={(cb) => (
+                        <div>
+                            {cb}
+                            <Button onClick={() => setShowProductSearch(true)}>
+                                <Search />
+                            </Button>
+                        </div>
+                    )
+                }
+                {...props}
+            />
+            <Picker title="商品を検索" hidden={!showProductSearch} onCancel={() => setShowProductSearch(false)}>
+                <div className="p-3">
+                    <input
+                        type="text"
+                        value={productId}
+                        onChange={(e) => setProductId(e.target.value)}
+                        placeholder="商品IDを入力"
+                        className="h-11 w-full rounded-xl border border-(--container-background-sub)/50 bg-(--background) px-3 text-(--text-color) outline-none transition-colors placeholder:text-(--text-color-sub) focus:border-(--app-theme)"
+                    />
+                    <div>
+
+                    </div>
+                </div>
+            </Picker>
+        </>
     )
 }

@@ -31,7 +31,7 @@ type Props = {
 
 export function PageView({ storeCarts }: Props) {
     return (
-        <AppLayout title={"ガイカレまつり"} detail={"cart"} toast navigation={<AppNavigation />}>
+        <AppLayout title={"ガイカレまつり"} detail={"CART"} toast navigation={<AppNavigation />}>
             <Suspense fallback={<Loading />}>
                 <div className="grid lg:grid-cols-2 gap-3">
                     <SCs storeCarts={storeCarts} />

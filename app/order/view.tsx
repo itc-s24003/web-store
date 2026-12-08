@@ -7,18 +7,13 @@ import { Content } from "@/libs/element/layout/content";
 import { ContentWrapper } from "@/libs/element/layout/contentWrapper"
 import { AppNavigation, Navigation } from "@/libs/element/layout/navigation";
 import { useAPI } from "@/libs/element/state/useAPI";
-import { CheckCircle2, Clock3, LoaderCircle, PackageCheck, Store } from "lucide-react";
+import { Store } from "lucide-react";
 import Image from "next/image";
-import { API_Client } from "../api/app/client";
-import { Suspense, use, useEffect, useState } from "react";
+import { Suspense, use } from "react";
 import Link from "next/link";
-import { useServiceWorker } from "@/libs/element/state/useServiceWorker";
-import { Button } from "@/libs/element/button";
-import { View_Header } from "@/libs/element/view/header";
-import { genPromiseProps } from "@/libs/element/view/type.gen";
-import { Styles } from "@/libs/element/style/style";
 import { Loading } from "@/libs/element/loading";
 import { Price } from "@/libs/element/price";
+import { AppLabel_Primary, AppLabel_Secondary, AppLabel_Success, AppLabel_Warning } from "@/libs/element/label";
 
 type PageView_Props = {
     orders: Promise<AppDB_Types["order"]["model"][]>
@@ -70,19 +65,30 @@ function Order({ order }: Order_Props) {
         <article
             className="flex flex-col gap-3 rounded-2xl border border-(--container-background-sub)/60 bg-(--container-background) p-4 shadow-sm"
         >
-            <div className="flex items-start justify-between gap-3 border-b border-(--container-background-sub)/60 pb-3">
-                <div className="flex flex-col gap-2">
+            <div className="flex flex-col justify-between gap-1 border-b border-(--container-background-sub)/60 pb-3">
+                <div className="flex justify-between gap-2">
                     <h3 className="text-xl font-bold leading-tight text-(--text-color)">
                         #{order.index}
                     </h3>
-                    <Link href={`/store/${order.store.id}`} className="inline-flex items-center gap-1.5 font-bold text-(--text-color-sub) transition-colors hover:text-(--app-theme)">
-                        <Store className="size-4" /> {order.store.name}
-                    </Link>
-                </div>
-                <div className="flex shrink-0 flex-col items-end gap-1">
                     <p className="text-right text-xs text-(--text-color-sub)">
                         {new Date(order.requestedAt).toLocaleString()}
                     </p>
+                </div>
+                <div>
+                    {
+                        order.isCanceled ?
+                        <AppLabel_Secondary>キャンセル済み</AppLabel_Secondary> :
+                        order.isReceived ?
+                        <AppLabel_Success>受取済み</AppLabel_Success> :
+                        order.isReady ?
+                        <AppLabel_Primary>準備完了</AppLabel_Primary> :
+                        <AppLabel_Warning>準備中</AppLabel_Warning>
+                    }
+                </div>
+                <div className="flex shrink-0 justify-between gap-1">
+                    <Link href={`/store/${order.store.id}`} className="inline-flex items-center gap-1.5 font-bold text-(--text-color-sub) transition-colors hover:text-(--app-theme)">
+                        <Store className="size-4" /> {order.store.name}
+                    </Link>
                     <div className="text-lg font-bold">
                         <Price>{totalPrice}</Price>
                     </div>

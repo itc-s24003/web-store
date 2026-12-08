@@ -12,10 +12,10 @@ export default async function Page() {
     await connection();
 
     const email = await AppAPI.session.getEmail();
-    if (!email) unauthorized();
+    if (!email) redirect("/login");
 
     const permission = await AppAPI.permission.get(email);
-    if (!permission) unauthorized();
+    if (!permission) redirect("/login");
     if (permission.isLock) forbidden();
 
 

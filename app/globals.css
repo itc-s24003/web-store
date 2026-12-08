@@ -10,7 +10,7 @@
   --text-color: #171717;
   --text-color-sub: #525252;
   
-  --app-theme: #db5921;
+  --app-theme: #d86431;
   --app-theme-sub: #152938;
 
   --app-theme-background: #152938;
@@ -18,13 +18,13 @@
   
 
   --app-theme-text: #ffffff;
-  --app-theme-text-sub: #ffffff;
+  --app-theme-text-sub: #d7d7d7;
   
   --primary: #2b67fe;
   --secondary: #737373;
   --success: #10b981;
   --warning: #f59e0b;
-  --error: #ef4444;
+  --error: #e72b2b;
 }
 
 /* @theme inline {

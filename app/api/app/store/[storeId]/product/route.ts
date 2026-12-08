@@ -13,7 +13,8 @@ export type AppAPI_store__storeId__product = app_api_map_gen<{
             body: {
                 name: string,
                 description: string,
-                price: number
+                price: number,
+                imgId?: string
             }
         },
         res: app_api_response<AppDB_Types["product"]["edit"]>
@@ -28,7 +29,8 @@ export type AppAPI_store__storeId__product = app_api_map_gen<{
 const POST_BODY = z.object({
     name: z.string().min(1).max(50),
     description: z.string().min(1).max(200),
-    price: z.number().positive()
+    price: z.number().positive(),
+    imgId: z.string().optional()
 })
 
 
@@ -48,19 +50,21 @@ export const {
         const body =  POST_BODY.safeParse(await req.json());
 
         if (!body.success) {
+            console.log(body.error)
             return AppAPI.response.genError.BadRequest();
         }
 
-        const { name, description, price } = body.data;
+        const { name, description, price, imgId } = body.data;
 
         try {
-            const product = await AppDB.product.add(storeId, name, description, price)
+            const product = await AppDB.product.add(storeId, name, description, price, imgId);
             return NextResponse.json({
                 success: true,
                 data: product
             })
 
-        } catch {
+        } catch (e) {
+            console.error(e);
             return AppAPI.response.genError.ServerError();
             
         }

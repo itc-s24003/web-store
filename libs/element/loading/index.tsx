@@ -8,7 +8,7 @@ export function Loading({children, className, ...props}: React.JSX.IntrinsicElem
             className,
             "size-full flex items-center justify-center",
         ].join(" ")}>
-            <LoaderCircle className="mx-auto h-12 w-12 animate-spin" />
+            <LoaderCircle className="h-12 w-12 animate-spin" />
             {children}
         </div>
     )

@@ -1,5 +1,5 @@
 import { AppDB_Types } from "@/libs/db";
-import { AppView } from "@/libs/element/layout";
+import { AppLayout } from "@/libs/element/layout";
 import { Content } from "@/libs/element/layout/content";
 import { ContentWrapper } from "@/libs/element/layout/contentWrapper";
 import { Navigation } from "@/libs/element/layout/navigation";
@@ -8,16 +8,18 @@ import { View_Header } from "@/libs/element/view/header";
 import { View_StoreHeader } from "@/libs/element/view/header/store";
 import { genPromiseProps } from "@/libs/element/view/type.gen";
 import { Suspense, use } from "react";
+import { StoreStaffNavigation } from "../../navigation";
 
 type Props = {
+    storeId: string,
     store: Promise<AppDB_Types["store"]["model"] | null>,
     orders: Promise<AppDB_Types["order"]["orderMin"][] | null>,
     user?: Promise<AppDB_Types["user"]["detailMin"] | null>
 } & AppDB_Types["_custom"]["base"]["model"]
 
-export function PageView({ store, orders, user, ...base }: Props) {
+export function PageView({ storeId, store, orders, user, ...base }: Props) {
     return (
-        <AppView>
+        <AppLayout title={"ガイカレまつり"} detail="ORDER" navigation={<StoreStaffNavigation storeId={storeId} />}>
             <View_Header {...base} user={user} />
             <ContentWrapper>
                 <Content>
@@ -30,7 +32,7 @@ export function PageView({ store, orders, user, ...base }: Props) {
                 </Content>
                 <Navigation />
             </ContentWrapper>
-        </AppView>
+        </AppLayout>
     )
 }
 

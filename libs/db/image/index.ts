@@ -1,3 +1,4 @@
+import { cacheTag } from "next/cache";
 import { db } from "../db";
 import { models } from "./type";
 
@@ -29,6 +30,33 @@ export async function getAll(): Promise<models["model"][]> {
         }
     })
 }
+
+
+export const model = {
+    getAll(): Promise<models["model"][]> {
+        return db.image.findMany({
+            select: {
+                id: true,
+                url: true
+            }
+        })
+    },
+    async getAllCache() {
+        "use cache"
+        cacheTag(...genCacheTag())
+
+        return model.getAll();
+    }
+}
+
+
+export function genCacheTag(storeId?: string) {
+    return storeId ? ["db-image", `db-image-${storeId}`] : ["db-image"]
+}
+
+
+
+export * as store from "./store"
 
 
 export type { models } from "./type"

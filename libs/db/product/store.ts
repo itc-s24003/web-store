@@ -62,3 +62,76 @@ export const model = {
         return model.get(storeId);
     }
 }
+
+
+
+
+
+
+export const edit = {
+    get(storeId: string, productId: string): Promise<models["edit"] | null> {
+        return db.product.findUnique({
+            where: {
+                id: productId,
+                storeId
+            },
+            select: {
+                id: true,
+                name: true,
+                description: true,
+                price: true,
+                isStockAccurate: true,
+                stock: true,
+
+                img: {
+                    select: {
+                        id: true,
+                        url: true
+                    }
+                },
+                
+                langMaps: {
+                    select: {
+                        id: true,
+                        name: true,
+                        description: true,
+                        langId: true
+                    }
+                }
+            }
+        })
+    },
+    gets(storeId: string): Promise<models["edit"][]> {
+        return db.product.findMany({
+            where: {
+                storeId
+            },
+            select: {
+                id: true,
+                name: true,
+                description: true,
+                price: true,
+                isStockAccurate: true,
+                stock: true,
+
+                img: {
+                    select: {
+                        id: true,
+                        url: true
+                    }
+                },
+                
+                langMaps: {
+                    select: {
+                        id: true,
+                        name: true,
+                        description: true,
+                        langId: true
+                    }
+                }
+            }
+        })
+    }
+}
+
+

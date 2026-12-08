@@ -1,4 +1,12 @@
 import type { NextConfig } from "next";
+import { networkInterfaces } from "os";
+
+
+const ips = Object.values(networkInterfaces()).filter(netIs => netIs !== undefined).map(net => net.filter(netI => !netI.internal).map(n => n.address)).flat()
+
+const isDev = process.env.NODE_ENV === "development";
+
+
 
 const nextConfig: NextConfig = {
     /* config options here */
@@ -15,6 +23,8 @@ const nextConfig: NextConfig = {
             }
         ]
     },
+
+    allowedDevOrigins: isDev ? ips : [],
     
     
     cacheComponents: true,

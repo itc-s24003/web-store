@@ -42,9 +42,9 @@ export function PageView({ productGroups, customPages, products, user }: PageVie
     // if (!user.waiting && !webpush.waiting && user.user?.subscribe_hash && webpush.hash && webpush.hash !== user.user.subscribe_hash) {
     //     webpush.unsubscribe.request();
     // }
-    
-    
-    
+
+
+
     return (
         <AppLayout title={"ガイカレまつり"} detail={"HOME"} navigation={<AppNavigation />}>
             <div className="mx-auto flex w-full flex-col gap-7 p-5 pb-10 text-(--text-color)">
@@ -73,7 +73,7 @@ function Promise_CustomPages({ customPages }: {customPages: Promise<AppDB_Types[
     const pages = use(customPages);
 
     const showUI = pages.length > 1;
-    
+
     return (
         pages.length === 0 ? <></> :
         <Carousel
@@ -131,7 +131,7 @@ function ProductGroups({ productGroups }: ProductGroups_Props) {
 
     return (
         <section>
-            <Field name={"商品グループ"} href="/productGroup">
+            <Field name={"商品グループ"} className="/productGroup">
                 <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                     {groups.map((pg, i) => (
                         <Link

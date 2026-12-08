@@ -67,9 +67,12 @@ function NavigationLink({
 
 
 
+
+
+
 export function AppNavigation() {
     return (
-        <div className="flex gap-3 p-2 px-6 h-25 justify-center md:justify-start md:flex-col">
+        <NavigationContainer>
             <NavigationItem href="/">
                 <Home size={30}/>
                 Home
@@ -86,15 +89,32 @@ export function AppNavigation() {
                 <QrCode size={30}/>
                 Verify
             </NavigationItem>
-        </div>
+            <NavigationItem href="/user">
+                <User size={30}/>
+                User
+            </NavigationItem>
+        </NavigationContainer>
     )
 }
 
 
 
-function NavigationItem({ href, children }: { href: string, children: React.ReactNode }) {
+
+export function NavigationContainer({ className, ...props }: React.JSX.IntrinsicElements["div"]) {
     return (
-        <Link href={href} className="flex-1 flex flex-col md:flex-row md:p-4 md:gap-2 md:justify-start items-center justify-center text-gray-700 hover:bg-gray-200 bg-gray-100 rounded-lg">
+        <div
+            {...props}
+            className={[className, "flex gap-1 md:gap-3 py-2 px-6 h-22 justify-center md:justify-start md:flex-col"].join(" ")}
+        />
+    )
+}
+
+
+
+
+export function NavigationItem({ href, children }: { href: string, children: React.ReactNode }) {
+    return (
+        <Link href={href} className="flex-1 flex flex-col md:flex-row md:p-4 md:gap-2 md:justify-start items-center justify-center rounded-lg md:border border-(--container-background-sub)">
             {children}
         </Link>
     )

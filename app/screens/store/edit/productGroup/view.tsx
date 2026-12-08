@@ -1,74 +1,49 @@
-"use client";
-
 import { S_Layout } from "@/app/screens/comp/layout";
 import { Button } from "@/libs/element/button";
-import { Package, Pencil, Plus } from "lucide-react";
-import Image from "next/image";
-
-const productGroups = [
-    { name: "飲食・スイーツ", productCount: 8 },
-    { name: "ワークショップ", productCount: 5 },
-    { name: "オリジナルグッズ", productCount: 12 },
-];
+import { Field } from "@/libs/element/field";
 
 export function PageView() {
     return (
-        <S_Layout title="商品グループ一覧" detail="商品管理">
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 text-(--text-color)">
-                <div className="flex items-end justify-between gap-3">
-                    <div>
-                        <p className="text-xs font-bold tracking-[0.18em] text-(--app-theme-sub)/65">PRODUCT GROUPS</p>
-                        <h2 className="mt-1 text-2xl font-bold tracking-tight">商品グループ一覧</h2>
-                    </div>
-                    <span className="rounded-full bg-(--container-background) px-3 py-1 text-sm font-semibold text-(--text-color-sub)">
-                        {productGroups.length}件
-                    </span>
-                </div>
+        <S_Layout title="商品グループ編集" detail="商品管理">
+            <Field name="商品グループ情報" className="flex flex-col gap-4 p-3">
+                <ProductGroup />
+            </Field>
+        </S_Layout>
+    )
+}
 
+
+function ProductGroup() {
+    return (
+        <article className="flex flex-col gap-5 rounded-2xl border border-(--container-background-sub)/50 bg-(--container-background) p-4 text-(--text-color) shadow-sm sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+                <label className="grid flex-1 gap-2 text-sm font-semibold text-(--text-color-sub)">
+                    商品グループ名
+                    <input
+                        type="text"
+                        placeholder="グループ名を入力"
+                        className="h-12 w-full rounded-lg border border-(--container-background-sub)/60 bg-(--background) px-3 text-base font-normal text-(--text-color) shadow-sm outline-none placeholder:text-(--text-color-sub)/50"
+                    />
+                </label>
                 <Button
                     type="button"
-                    className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-(--app-theme)/50 bg-(--container-background) p-4 font-bold text-(--app-theme)"
+                    className="rounded-lg bg-(--app-theme) px-6 py-3 font-bold text-(--app-theme-text) shadow-sm"
                 >
-                    <Plus size={20} aria-hidden="true" />
-                    商品グループを追加
+                    保存
                 </Button>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                    {productGroups.map((group) => (
-                        <article
-                            key={group.name}
-                            className="flex items-center gap-3 rounded-2xl border border-(--container-background-sub)/60 bg-(--container-background) p-3 shadow-sm"
-                        >
-                            <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-(--container-background-sub)">
-                                <Image
-                                    src="/picture.png"
-                                    alt=""
-                                    fill
-                                    sizes="80px"
-                                    className="object-cover"
-                                />
-                            </div>
-                            <div className="flex flex-1 items-center justify-between gap-2">
-                                <div>
-                                    <h3 className="font-bold">{group.name}</h3>
-                                    <p className="mt-1 flex items-center gap-1 text-sm text-(--text-color-sub)">
-                                        <Package size={15} aria-hidden="true" />
-                                        商品 {group.productCount}点
-                                    </p>
-                                </div>
-                                <Button
-                                    type="button"
-                                    aria-label={`${group.name}を編集`}
-                                    className="flex shrink-0 items-center gap-1 rounded-lg border border-(--container-background-sub)/60 px-3 py-2 text-sm font-semibold text-(--text-color-sub)"
-                                >
-                                    <Pencil size={15} aria-hidden="true" />
-                                    編集
-                                </Button>
-                            </div>
-                        </article>
-                    ))}
+            </div>
+            <div className="flex flex-col gap-3 border-t border-(--container-background-sub)/60 pt-5">
+                <h3 className="font-bold">商品一覧</h3>
+                <div className="rounded-xl border border-dashed border-(--container-background-sub) px-4 py-8 text-center text-sm text-(--text-color-sub)">
+                    商品はまだ登録されていません
                 </div>
             </div>
-        </S_Layout>
+            <Button
+                type="button"
+                className="w-full rounded-lg border border-(--app-theme)/40 px-5 py-3 font-bold text-(--app-theme) sm:w-fit"
+            >
+                商品を追加
+            </Button>
+        </article>
     )
 }

@@ -56,3 +56,19 @@ export type api_url_param_gen<key extends string> = {
 
 export type api_url_param_id = api_url_param_gen<"id">
 
+
+
+export type genNextRequestParams<pathKey extends string | undefined, queryKey extends string | undefined = undefined> = genPathParams<pathKey> & genSearchParams<queryKey>;
+
+
+type genPathParams<paramKey extends string | undefined> = {
+    params: Promise<{
+        [K in NonNullable<paramKey>]: string
+    }>
+}
+
+type genSearchParams<paramKey extends string | undefined> = {
+    searchParams: Promise<{
+        [K in NonNullable<paramKey>]?: string | string[]
+    }>
+}

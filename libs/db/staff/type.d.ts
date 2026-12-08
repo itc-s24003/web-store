@@ -22,8 +22,27 @@ type Model_Edit = Prisma.StaffGetPayload<{
     }
 }>
 
+type Model_Detail = Prisma.StaffGetPayload<{
+    select: {
+        id: true,
+        isOwner: true,
+        store: {
+            select: {
+                id: true,
+                name: true,
+                img: {
+                    select: {
+                        url: true
+                    }
+                }
+            }
+        }
+    }
+}>
+
 
 export type models = {
     model: Model_Staff,
-    edit: Model_Edit
+    edit: Model_Edit,
+    detail: Model_Detail
 }

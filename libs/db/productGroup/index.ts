@@ -34,6 +34,34 @@ export const model = {
         cacheTag(...genCacheTag())
         
         return model.get();
+    },
+    getAll(): Promise<models["model"][]> {
+        return db.productGroup.findMany({
+            select: {
+                id: true,
+                name: true,
+                showTop: true,
+
+                img: {
+                    select: {
+                        url: true
+                    }
+                },
+                
+                langMaps: {
+                    select: {
+                        name: true,
+                        langId: true
+                    }
+                }
+            }
+        })
+    },
+    async getAllCache(): Promise<models["model"][]> {
+        "use cache"
+        cacheTag(...genCacheTag())
+        
+        return model.getAll();
     }
 }
 
@@ -199,6 +227,24 @@ export async function add(storeId: string, name: string, showTop?: boolean, imgI
                     name: true,
                     langId: true
                 }
+            },
+
+            items: {
+                select: {
+                    id: true,
+                    product: {
+                        select: {
+                            id: true,
+                            name: true,
+
+                            img: {
+                                select: {
+                                    url: true
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     })
@@ -253,6 +299,24 @@ export async function getEdit(): Promise<models["edit"][]> {
                     name: true,
                     langId: true
                 }
+            },
+
+            items: {
+                select: {
+                    id: true,
+                    product: {
+                        select: {
+                            id: true,
+                            name: true,
+
+                            img: {
+                                select: {
+                                    url: true
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     })
@@ -305,6 +369,7 @@ export async function getDisplay(): Promise<models["deisplay"][]> {
 
 
 export * as product from "./product"
+export * as store from "./store"
 export * as storeTop from "./storeTop"
 
 export type { models } from "./type"

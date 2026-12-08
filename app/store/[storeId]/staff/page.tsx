@@ -1,26 +1,26 @@
-import { api_url_param_gen } from "@/app/api/app/api";
+import { genNextRequestParams } from "@/app/api/app/api";
 import { AppAPI } from "@/libs/api";
-import { connection } from "next/server";
-import { PageView } from "./view";
 import { AppDB } from "@/libs/db";
-import { forbidden, unauthorized } from "next/navigation";
+import { unauthorized } from "next/navigation";
+import { PageView } from "./view";
+import { connection } from "next/server";
+
 
 export const instant = false;
 
-export default async function Page({ params }: api_url_param_gen<"storeId">) {
+export default async function Page({ params }: genNextRequestParams<"storeId">) {
     await connection();
     
     const storeId = (await params).storeId;
-
     const email = await AppAPI.session.getEmail();
-    const permission = email ? await AppAPI.permission.checkStaff(email, storeId) : null;
+    if (!email) unauthorized();
+
+    const permission = await AppAPI.permission.checkStaff(email, storeId);
     if (!permission) unauthorized();
     const allow = permission.isStaff || permission.isAdmin;
-    if (!allow) forbidden();
+    if (!allow) unauthorized();
 
-    const base = await AppDB._custom.base.getCache();
-    const user = email ? AppDB.user.email.detailMin.getCache(email) : undefined;
     const store = AppDB.store.model.getCache(storeId);
 
-    return <PageView store={store} user={user} {...base} />
+    return <PageView store={store} storeId={storeId} />
 }

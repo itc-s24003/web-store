@@ -25,12 +25,17 @@ export type AppAPI_store__storeId__product__productId = app_api_map_gen<{
 }>
 
 
-
-
 const PATCH_BODY = z.object({
+    stock: z.number().nonnegative().optional()
+})
+
+const PATCH_BODY_OWNER = z.object({
     name: z.string().min(1).max(50).optional(),
     description: z.string().min(1).max(200).optional(),
-    price: z.number().positive().optional()
+    price: z.number().positive().optional(),
+    isStockAccurate: z.boolean().optional(),
+    stock: z.number().nonnegative().optional(),
+    imgId: z.ulid().nullable().optional()
 })
 
 export const {
@@ -45,10 +50,11 @@ export const {
         // 対象店舗のオーナーだけが商品を更新できるようにします。
         const permission = await AppAPI.permission.checkStaff(email, storeId)
         if (!permission) return AppAPI.response.genError.Unauthorized();
-        if (!permission.isOwner) return AppAPI.response.genError.Forbidden();
+        const allow = permission.isStaff || permission.isAdmin;
+        if (!allow) return AppAPI.response.genError.Forbidden();
 
         // リクエスト本文に含まれる更新項目と値を検証します。
-        const body =  PATCH_BODY.safeParse(await req.json());
+        const body = permission.isOwner || permission.isAdmin ? PATCH_BODY_OWNER.safeParse(await req.json()) : PATCH_BODY.safeParse(await req.json());
 
         if (!body.success) {
             return AppAPI.response.genError.BadRequest();

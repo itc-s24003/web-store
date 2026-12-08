@@ -64,29 +64,20 @@ type Model_UserDetailMin = Prisma.UserGetPayload<{
 type Model_UserDetail = Prisma.UserGetPayload<{
     select: {
         id: true,
+        langId: true,
         
-        orders: {
+        staffs: {
             select: {
                 id: true,
-                index: true,
 
-                isCanceled: true,
-                isReady: true,
-                isReceived: true,
-
-                cartItems: {
+                store: {
                     select: {
                         id: true,
-                        product: {
+                        name: true,
+
+                        img: {
                             select: {
-                                id: true,
-                                name: true,
-                                price: true,
-                                img: {
-                                    select: {
-                                        url: true
-                                    }
-                                }
+                                url: true
                             }
                         }
                     }

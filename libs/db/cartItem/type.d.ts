@@ -81,9 +81,30 @@ type Model_StoreGroup = Prisma.StoreGetPayload<{
 }>
 
 
+type Model_Min = Prisma.CartItemGetPayload<{
+    select: {
+        id: true,
+        count: true,
+        product: {
+            select: {
+                name: true,
+                price: true,
+                langMaps: {
+                    select: {
+                        langId: true,
+                        name: true
+                    }
+                }
+            }
+        }
+    }
+}>
+
+
 
 export type models = {
     update: Model_CartItemUpdate,
     model: Model_CartItem,
-    storeGroup: Model_StoreGroup
+    storeGroup: Model_StoreGroup,
+    min: Model_Min
 }
